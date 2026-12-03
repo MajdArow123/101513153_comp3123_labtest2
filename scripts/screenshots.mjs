@@ -11,7 +11,7 @@ import path from 'node:path'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const BASE_URL = process.env.BASE_URL || 'http://localhost:5173'
-const OUT = path.join(root, 'screenshots')
+const OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(root, 'screenshots')
 const ONLY_DEPLOYED = process.env.DEPLOYED_SHOT === '1'
 mkdirSync(OUT, { recursive: true })
 

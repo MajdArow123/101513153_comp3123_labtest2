@@ -5,7 +5,7 @@ SkyCheck is a React weather app that shows the current weather and a 5-day forec
 **Course:** COMP3123 Full Stack Development I, Lab Test 2 (Week 13)
 **Student:** Majd Arow, 101513153
 
-- **Live demo:** _coming soon (Vercel)_
+- **Live demo:** https://101513153comp3123labtest2.vercel.app
 - **GitHub repo:** https://github.com/MajdArow123/101513153_comp3123_labtest2
 
 ---
@@ -54,7 +54,7 @@ Weather icons come from OpenWeatherMap's icon set (https://openweathermap.org/we
 | **Search / dynamic content** | `src/components/SearchBar.jsx`, `RecentSearches.jsx`, `UnitToggle.jsx`, "My location" in `App.jsx` |
 | **Icons / images / theme / fonts** | OpenWeatherMap icons in `CurrentWeather.jsx` and `ForecastDay.jsx`; inline SVG detail icons in `Icons.jsx`; background photos in `Backdrop.jsx` + `utils/backgrounds.js`; themes in `src/index.css` (`data-theme`); Poppins loaded in `index.html` |
 | **Formatting / conversions** | `src/utils/format.js` (Kelvin → °C/°F, m/s → km/h or mph, city time zone, compass direction, forecast grouping) |
-| **Hosting** | Vercel (link above) |
+| **Hosting** | Vercel: https://101513153comp3123labtest2.vercel.app |
 
 ## Setup
 
@@ -103,23 +103,29 @@ All app screenshots are from the real API (nothing mocked).
 **4. Mist / haze**: Delhi at night in mist; foggy forest photo, darker night shade.
 <br><img src="screenshots/03b-mist-theme.png" width="800" alt="Delhi with mist theme at night" />
 
-**5. Clear night**: Paris after sunset; starry sky photo and moon icon.
+**5. Snow**: Yellowknife in light snow (−12°C); snowy forest photo and snow icon.
+<br><img src="screenshots/03c-snow-theme.png" width="800" alt="Yellowknife with snow theme" />
+
+**6. Clear night**: Paris after sunset; starry sky photo and moon icon.
 <br><img src="screenshots/04-night-theme.png" width="800" alt="Paris with clear night theme" />
 
-**6. 5-day forecast**: forecast cards with icon, description, high / low and chance of precipitation.
+**7. 5-day forecast**: forecast cards with icon, description, high / low and chance of precipitation.
 <br><img src="screenshots/05-forecast.png" width="800" alt="Five day forecast section" />
 
-**7. Fahrenheit**: the °F toggle converts every temperature and wind speed (mph) without a new request.
+**8. Fahrenheit**: the °F toggle converts every temperature and wind speed (mph) without a new request.
 <br><img src="screenshots/06-fahrenheit.png" width="800" alt="Weather shown in Fahrenheit" />
 
-**8. City not found**: a friendly error; the last result stays on screen and searching keeps working.
+**9. City not found**: a friendly error; the last result stays on screen and searching keeps working.
 <br><img src="screenshots/07-error-city-not-found.png" width="800" alt="City not found error message" />
 
-**9. Loading state**: skeleton cards and a spinner while the first request is in progress.
+**10. Loading state**: skeleton cards and a spinner while the first request is in progress.
 <br><img src="screenshots/08-loading.png" width="800" alt="Loading skeleton" />
 
-**10. Mobile (390 × 844)**: stacked layout, no horizontal scrolling.
+**11. Mobile (390 × 844)**: stacked layout, no horizontal scrolling.
 <br><img src="screenshots/09-mobile.png" width="300" alt="Mobile layout top of page" /> <img src="screenshots/09b-mobile-full.png" width="300" alt="Mobile layout full page" />
+
+**12. Deployed on Vercel**: the same app running at https://101513153comp3123labtest2.vercel.app.
+<br><img src="screenshots/10-deployed-vercel.png" width="800" alt="App running on the live Vercel URL" />
 
 ### Postman
 
@@ -139,7 +145,7 @@ All app screenshots are from the real API (nothing mocked).
 - The API key is kept in an environment variable (`VITE_OPENWEATHER_API_KEY`), not in the code. Because Vite builds it into the client bundle it is still visible in the browser, which is acceptable for this lab (a real app would call the API through a small backend).
 - The app requests the default units (Kelvin) and converts in the browser, so switching °C / °F is instant.
 - Default city is Toronto. Dates, times, sunrise and sunset are shown in the **searched city's** local time, not the viewer's.
-- Snow and thunderstorm themes are built (with their own photos) but no city I checked was reporting snow or a thunderstorm when I took the screenshots, so they are not pictured.
+- The thunderstorm theme is built (with its own photo) but no city I checked was reporting a thunderstorm when I took the screenshots, so it is not pictured.
 
 ## Credits
 
