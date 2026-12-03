@@ -64,7 +64,7 @@ function WeatherDetails({ weather, units }) {
           icon={<DropletIcon />}
           label="Humidity"
           value={formatPercent(main.humidity)}
-          hint={main.humidity >= 70 ? 'Feels humid' : main.humidity <= 30 ? 'Dry air' : 'Comfortable'}
+          hint={main.humidity >= 70 ? 'High humidity' : main.humidity <= 30 ? 'Dry air' : 'Comfortable'}
         >
           <Meter value={main.humidity} label="Humidity" />
         </DetailItem>

@@ -9,6 +9,8 @@ import WeatherDetails from './components/WeatherDetails'
 import Forecast from './components/Forecast'
 import Loader from './components/Loader'
 import ErrorMessage from './components/ErrorMessage'
+import Backdrop from './components/Backdrop'
+import { BACKGROUNDS } from './utils/backgrounds'
 import './App.css'
 
 const DEFAULT_CITY = 'Toronto'
@@ -93,12 +95,14 @@ function App() {
   }, [units])
 
   // Switch the page theme whenever the weather changes.
+  const { theme, isNight } = getTheme(weather)
+  const photo = BACKGROUNDS[theme]
+
   useEffect(() => {
-    const { theme, isNight } = getTheme(weather)
     const root = document.documentElement
     root.dataset.theme = theme
     root.dataset.time = isNight ? 'night' : 'day'
-  }, [weather])
+  }, [theme, isNight])
 
   // ---- UI callbacks passed down as props ----
   const handleQueryChange = (text) => {
@@ -145,6 +149,7 @@ function App() {
 
   return (
     <div className="page">
+      <Backdrop theme={theme} />
       <header className="topbar">
         <div className="brand">
           <img src="/favicon.svg" alt="" width="36" height="36" />
@@ -205,6 +210,16 @@ function App() {
         <a href="https://openweathermap.org/" target="_blank" rel="noreferrer">
           OpenWeatherMap
         </a>
+        {photo && (
+          <span className="footer__credit">
+            {' '}
+            · Background photo by{' '}
+            <a href={photo.url} target="_blank" rel="noreferrer">
+              {photo.author}
+            </a>{' '}
+            on Unsplash
+          </span>
+        )}
       </footer>
     </div>
   )

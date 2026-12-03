@@ -336,7 +336,7 @@
 .forecast-day__pop { margin-top: 4px !important; font-size: 0.72rem; color: var(--accent); }
 
 /* ---------- footer ---------- */
-.footer { margin-top: auto; padding-top: 8px; text-align: center; font-size: 0.8rem; color: var(--text-muted); }
+.footer { margin-top: auto; padding-top: 8px; text-align: center; font-size: 0.8rem; color: var(--text-soft); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {

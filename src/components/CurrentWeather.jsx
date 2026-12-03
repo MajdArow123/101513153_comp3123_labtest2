@@ -54,9 +54,11 @@ function CurrentWeather({ weather, units }) {
           {formatTemp(main.temp, units)}
         </p>
         <p className="hero__main">{condition.main}</p>
-        <p className="hero__desc" data-testid="description">
-          {description}
-        </p>
+        {description && description.toLowerCase() !== String(condition.main).toLowerCase() && (
+          <p className="hero__desc" data-testid="description">
+            {description}
+          </p>
+        )}
         <p className="hero__feels">Feels like {formatTemp(main.feels_like, units)}</p>
         <div className="hero__range">
           <span>
