@@ -1,0 +1,7 @@
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, sans-serif;
+  background: #0f172a;
+  color: #f8fafc;
+}

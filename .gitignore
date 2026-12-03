@@ -1,0 +1,22 @@
+# dependencies and build output
+node_modules
+dist
+dist-ssr
+
+# environment (API key lives here, never commit it)
+.env
+.env.local
+.env.*.local
+*.local
+
+# logs
+*.log
+
+# OS / editor / tooling
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+.vercel
+test-results
+playwright-report
