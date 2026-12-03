@@ -1,7 +1,107 @@
+/* ---------- theme tokens ---------- */
+/* Registered so the gradient colours can animate between themes. */
+@property --bg-1 { syntax: '<color>'; inherits: true; initial-value: #0f172a; }
+@property --bg-2 { syntax: '<color>'; inherits: true; initial-value: #1e3a5f; }
+@property --bg-3 { syntax: '<color>'; inherits: true; initial-value: #334155; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #7dd3fc; }
+@property --glow { syntax: '<color>'; inherits: true; initial-value: rgba(125, 211, 252, 0.35); }
+
+:root {
+  --bg-1: #0f172a;
+  --bg-2: #1e3a5f;
+  --bg-3: #334155;
+  --accent: #7dd3fc;
+  --glow: rgba(125, 211, 252, 0.35);
+  --night-shade: 0;
+
+  --text: #f8fafc;
+  --text-soft: rgba(248, 250, 252, 0.78);
+  --text-muted: rgba(248, 250, 252, 0.62);
+  --card: rgba(10, 16, 32, 0.42);
+  --card-strong: rgba(7, 11, 24, 0.78);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --tile: rgba(255, 255, 255, 0.07);
+  --radius: 22px;
+  --radius-sm: 14px;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+
+  color-scheme: dark;
+  transition: --bg-1 0.9s ease, --bg-2 0.9s ease, --bg-3 0.9s ease, --accent 0.9s ease, --glow 0.9s ease;
+}
+
+/* one theme per condition group, chosen in utils/format.js -> getTheme() */
+:root[data-theme='clear-day'] { --bg-1: #0b5cc4; --bg-2: #3b8fe6; --bg-3: #f3b562; --accent: #ffc94d; --glow: rgba(255, 201, 77, 0.55); }
+:root[data-theme='clear-night'] { --bg-1: #070b1f; --bg-2: #18214a; --bg-3: #3a2d6b; --accent: #c4b5fd; --glow: rgba(196, 181, 253, 0.35); }
+:root[data-theme='clouds'] { --bg-1: #3d5470; --bg-2: #62778f; --bg-3: #93a3b5; --accent: #dbeafe; --glow: rgba(219, 234, 254, 0.3); }
+:root[data-theme='rain'] { --bg-1: #142231; --bg-2: #27415a; --bg-3: #4b6b80; --accent: #67d4ff; --glow: rgba(103, 212, 255, 0.3); }
+:root[data-theme='thunder'] { --bg-1: #0f0d1c; --bg-2: #2a2445; --bg-3: #4b3f72; --accent: #fde047; --glow: rgba(253, 224, 71, 0.3); }
+:root[data-theme='snow'] { --bg-1: #4a6684; --bg-2: #7b97b5; --bg-3: #b9c9da; --accent: #e0f2fe; --glow: rgba(224, 242, 254, 0.45); }
+:root[data-theme='mist'] { --bg-1: #3b4450; --bg-2: #5d6874; --bg-3: #8b96a2; --accent: #e2e8f0; --glow: rgba(226, 232, 240, 0.3); }
+/* darker sky at night for every condition */
+:root[data-time='night'] { --night-shade: 0.38; }
+
+/* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
 body {
   margin: 0;
-  font-family: 'Poppins', system-ui, sans-serif;
-  background: #0f172a;
-  color: #f8fafc;
+  min-height: 100vh;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background-color: var(--bg-1);
+  background-image: linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+  overflow-x: hidden;
+}
+
+/* sun / moon glow in the corner, plus the night shade */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+}
+body::before {
+  width: 620px;
+  height: 620px;
+  top: -260px;
+  right: -200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow) 0%, transparent 65%);
+}
+body::after {
+  inset: 0;
+  background: #020617;
+  opacity: var(--night-shade);
+  transition: opacity 0.9s ease;
+}
+:root[data-theme='clear-night'] body::after { opacity: 0; }
+
+img { max-width: 100%; display: block; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--accent); }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
